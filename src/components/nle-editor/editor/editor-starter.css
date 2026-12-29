@@ -1,0 +1,123 @@
+:root {
+  /* Editor surfaces: panes tile on one colour and meet at a hairline; wells
+     sit below it, controls above. Aliases of the app tokens in globals.css,
+     so the editor and the rest of the app stay one palette. */
+  --editor-pane: var(--app-bg);
+  --editor-well: var(--app-well);
+  --editor-control: var(--app-surface);
+  --editor-hairline: var(--app-hairline);
+  --editor-control-radius: var(--app-radius);
+
+  --color-editor-starter-bg: var(--editor-pane);
+  --color-editor-starter-panel: var(--editor-pane);
+  --color-editor-starter-border: var(--editor-hairline);
+  --color-editor-starter-accent: var(--app-accent);
+  --color-editor-starter-scrollbar-track: transparent;
+  --color-editor-starter-scrollbar-thumb: rgba(0, 0, 0, 0.14);
+}
+
+/* Utility equivalents */
+.editor-starter-focus-ring {
+  border: 1px solid transparent;
+  outline: none;
+}
+.editor-starter-focus-ring:focus-visible,
+.editor-starter-focus-ring[data-focused="true"] {
+  border-color: var(--color-editor-starter-accent);
+}
+
+.editor-starter-field {
+  border-radius: var(--editor-control-radius);
+  border: 1px solid transparent;
+  background-color: var(--editor-control);
+  outline: none;
+}
+.editor-starter-field:hover {
+  border-color: var(--app-hairline-strong);
+}
+.editor-starter-field:focus,
+.editor-starter-field[data-focused="true"] {
+  border-color: var(--color-editor-starter-accent);
+}
+
+/* Color helpers used across the editor (v3-safe) */
+.bg-editor-starter-bg {
+  background-color: var(--color-editor-starter-bg);
+}
+.bg-editor-starter-panel {
+  background-color: var(--color-editor-starter-panel);
+}
+.bg-editor-starter-accent {
+  background-color: var(--color-editor-starter-accent);
+}
+.text-editor-starter-accent {
+  color: var(--color-editor-starter-accent);
+}
+.border-editor-starter-border {
+  border-color: var(--color-editor-starter-border);
+}
+.border-editor-starter-accent {
+  border-color: var(--color-editor-starter-accent);
+}
+.border-editor-starter-panel {
+  border-color: var(--color-editor-starter-panel);
+}
+.border-t-editor-starter-border {
+  border-top-color: var(--color-editor-starter-border);
+}
+.bg-editor-well {
+  background-color: var(--editor-well);
+}
+.bg-editor-control {
+  background-color: var(--editor-control);
+}
+.border-editor-hairline {
+  border-color: var(--editor-hairline);
+}
+
+html,
+body {
+  overscroll-behavior-x: none; /* Prevent accidental back gesture when trying to scroll the timeline */
+}
+
+/* Inspector slider skin. Scoped by class so the editor skin in slider.tsx
+   (reframe panel, timeline zoom) is untouched. */
+.inspector-slider {
+  appearance: none;
+  height: 3px;
+  border-radius: 9999px;
+  cursor: pointer;
+  outline: none;
+}
+.inspector-slider::-webkit-slider-thumb {
+  appearance: none;
+  height: 11px;
+  width: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s ease;
+}
+.inspector-slider::-moz-range-thumb {
+  height: 11px;
+  width: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s ease;
+}
+.inspector-slider:hover::-webkit-slider-thumb,
+.inspector-slider:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+  background: #ffffff;
+}
+.inspector-slider:hover::-moz-range-thumb,
+.inspector-slider:active::-moz-range-thumb {
+  transform: scale(1.18);
+  background: #ffffff;
+}
+.inspector-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--color-editor-starter-accent);
+}

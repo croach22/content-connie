@@ -1,0 +1,111 @@
+import { Caption } from "@remotion/captions";
+import { AudioAsset, VideoAsset } from "../assets/assets";
+import { SetState } from "../context-provider";
+import { getVideoDetails } from "@/app/api/services/photo";
+import type { Asset } from "@/types/asset";
+import { updateCaptioningTask } from "../state/actions/set-caption-state";
+import { generateRandomId } from "../utils/generate-random-id";
+import { transcriptionItemsToCaptions } from "./transcription-items-to-captions";
+import type { TranscriptItem } from "./transcription-map-context";
+
+export type CaptioningTaskStatus =
+  | {
+      type: "extracting-audio";
+      src: string;
+    }
+  | {
+      type: "uploading-audio";
+      progress: number;
+      loadedBytes: number;
+      totalBytes: number;
+    }
+  | {
+      type: "captioning";
+    }
+  | {
+      type: "error";
+      error: Error;
+    }
+  | {
+      type: "done";
+      captions: Caption[];
+      doneAt: number;
+      captionItemId: string;
+    };
+
+export type CaptioningTask = {
+  id: string;
+  totalAssets: number;
+  processedAssets: number;
+  status: CaptioningTaskStatus;
+  startedAt: number;
+  type: "captioning";
+};
+
+const fetchAssetByExternalId = async (
+  externalId: string | number,
+): Promise<Asset> => {
+  const numericId =
+    typeof externalId === "string"
+      ? Number.parseInt(externalId, 10)
+      : externalId;
+
+  if (!Number.isFinite(numericId)) {
+    throw new Error("Invalid asset identifier provided for captions");
+  }
+
+  return await new Promise<Asset>((resolve, reject) => {
+    getVideoDetails(
+      numericId as number,
+      (response: { data?: Asset }) => {
+        if (response?.data) {
+          resolve(response.data);
+        } else {
+          reject(new Error("Could not load asset details"));
+        }
+      },
+      (errorMessage?: string) => {
+        reject(new Error(errorMessage ?? "Failed to fetch asset"));
+      },
+    );
+  });
+};
+
+export const getCaptions = async ({
+  setState,
+  asset,
+  captions,
+}: {
+  setState: SetState;
+  asset: AudioAsset | VideoAsset;
+  captions?: Caption[];
+}) => {
+  const taskId = generateRandomId();
+  const hasExistingTranscription = captions != null && captions.length > 0;
+
+  try {
+    if (hasExistingTranscription) {
+      return captions;
+    }
+    const assetDetails = await fetchAssetByExternalId(asset.id);
+    const remoteItems = assetDetails.transcription?.items ?? [];
+    const remoteCaptions =
+      remoteItems && Array.isArray(remoteItems)
+        ? transcriptionItemsToCaptions(
+            remoteItems as unknown as TranscriptItem[],
+          )
+        : [];
+    return remoteCaptions;
+  } catch (err) {
+    setState({
+      commitToUndoStack: false,
+      update: (prevState) => {
+        return updateCaptioningTask({
+          state: prevState,
+          taskId,
+          newStatus: { type: "error", error: err as Error },
+        });
+      },
+    });
+  }
+};

@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* shadcn-style tokens the editor components reference; dark to match the editor. */
+:root {
+  /* Paper: a light grey canvas, white panels, black primary, one indigo accent. The footage is the loud thing. */
+  --app-canvas: #f4f4f5;
+  --app-bg: #ffffff;
+  --app-well: #efeff1;
+  --app-surface: #ffffff;
+  --app-raised: #ececef;
+  --app-hairline: #e7e7ea;
+  --app-hairline-strong: #dcdce0;
+  --app-accent: #4a4fe4;
+  --app-accent-rgb: 74 79 228;
+  --app-primary: #0b0b0c;
+  --app-ink-rgb: 17 17 19;
+  --app-ink-2: #6b6b70;
+  --app-ink-3: #9a9aa0;
+  --app-radius: 8px;
+  --app-radius-card: 12px;
+
+  --background: 0 0% 100%;
+  --foreground: 240 6% 7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 6% 7%;
+  --muted: 240 5% 94%;
+  --muted-foreground: 240 2% 43%;
+  --border: 240 5% 90%;
+  --input: 240 5% 90%;
+  --ring: 238 74% 59%;
+  --primary: 240 4% 5%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 5% 94%;
+  --secondary-foreground: 240 6% 7%;
+  --accent: 240 5% 94%;
+  --accent-foreground: 240 6% 7%;
+  --destructive: 358 75% 59%;
+  --destructive-foreground: 0 0% 100%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 6% 7%;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.14) transparent;
+}
+body {
+  margin: 0;
+  background: var(--app-canvas);
+  color: rgb(var(--app-ink-rgb));
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shared controls for the local shell (header, home, tool panes): one height, one radius,
+   one type size, so every pane reads as the same app. Black is the primary button; indigo marks what's live. */
+@layer components {
+  .le-btn {
+    @apply inline-flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-app border border-app-hairline bg-app-surface px-2.5 text-[12px] font-medium text-ink transition-colors hover:border-app-hairline-strong hover:bg-app-raised hover:text-ink disabled:pointer-events-none disabled:opacity-50;
+  }
+  .le-btn-primary {
+    @apply inline-flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-app bg-app-primary px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#26262a] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .le-btn-ghost {
+    @apply inline-flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-app px-2 text-[12px] font-medium text-ink-2 transition-colors hover:bg-black/[0.06] hover:text-ink disabled:pointer-events-none disabled:opacity-50;
+  }
+  .le-input {
+    @apply h-8 w-full rounded-app border border-app-hairline-strong bg-white px-2.5 text-[12px] text-ink outline-none transition-colors placeholder:text-ink-3 hover:border-black/20 focus:border-app-accent focus:ring-2 focus:ring-app-accent/15;
+  }
+  .le-pane-header {
+    @apply flex h-8 shrink-0 items-center gap-2 border-b border-app-hairline px-3 text-[12px] font-medium text-ink;
+  }
+  .le-label {
+    @apply text-[11px] font-medium text-ink-3;
+  }
+  .le-row {
+    @apply flex h-7 w-full items-center gap-2 px-3 text-left text-[12px] text-ink transition-colors hover:bg-black/[0.05];
+  }
+  .le-chip {
+    @apply inline-flex h-6 items-center rounded-app border border-app-hairline px-2 text-[11px] font-medium text-ink-2 transition-colors hover:border-app-hairline-strong hover:bg-app-surface hover:text-ink;
+  }
+  .le-skeleton {
+    @apply animate-pulse rounded-app bg-app-well;
+  }
+}
+
+/* Timeline thumbnails wipe in left to right the first time they arrive (timeline-item-film-strip-trickplay). */
+.le-strip-reveal {
+  animation: le-strip-wipe 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes le-strip-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .le-strip-reveal { animation: none; }
+}

@@ -1,0 +1,60 @@
+{
+  "_about": "Reframe defaults: a two-person street interview, a two-shot and chest-up close-ups cut on who is talking. A pack's look/reframe.json changes only what differs.",
+  "mode": "virtual-angles",
+  "_mode": "virtual-angles: a two-shot plus chest-up close-ups cut from one wide camera. program-feed: a 16:9 program shot, crop on the speaker or a stacked split when two faces share the frame. fixed-crops: one fixed crop per paper-edit section, taken in turn (no face tracking).",
+  "canvas": [1080, 1920],
+  "stills_fps": 10,
+  "iso": {
+    "max_zoom_over_dual": 2.15,
+    "face": 0.165,
+    "eye_down": 0.255,
+    "_about": "close-ups: at most 2.15x the two-shot; face 16.5% of frame height; eyes 25.5% down from the top"
+  },
+  "dual": {
+    "eye_down": 0.22,
+    "max_zoom": 1.35,
+    "_about": "two-shot: eyes 22% down; only enough punch to lift them into band"
+  },
+  "max_source_zoom": 3.0,
+  "_max_source_zoom": "2160 px source to a 720 px crop is the soft limit",
+  "loosen_repeat": 1.25,
+  "_loosen_repeat": "same person twice in a row alternates tight and tight/1.25 to hide the jump",
+  "second_shot_after_s": 3.4,
+  "second_shot_edge_s": 1.2,
+  "_second_shot": "a piece longer than second_shot_after_s gets a second shot at the word gap nearest its middle, at least second_shot_edge_s from either end",
+  "shots": {
+    "first_piece": "dual",
+    "host_question": "dual",
+    "host_statement": "speaker",
+    "guest": "speaker",
+    "cut_after_edge_s": 0.3,
+    "sections": { "_open": true },
+    "_about": "virtual-angles only: the view a piece opens on. dual = both people; speaker = a close-up of whoever is talking; host / guest = a close-up of that person. sections: {HEADING: {open, cut_after, then}} for the first piece under a paper-edit heading (its first word, e.g. HOOK): open is the view it starts on, and cut_after is a phrase said in that line, after which the view changes to then (default speaker). A section rule wins over the four above; one that can't be kept is printed and listed in the report"
+  },
+  "voice": {
+    "host_sure": 0.3,
+    "guest_sure": 1.0,
+    "sections": { "_open": true, "INTRO": "host", "OUTRO": "host", "NAME": "guest", "HOOK": "guest" },
+    "_about": "guest/host mouth motion ratio; between the two the paper edit's structure decides: sections says who usually speaks under a heading, and elsewhere the one asking a question is the host"
+  },
+  "program": {
+    "safe_bottom": 0.0,
+    "min_face": 0.06,
+    "face": 0.2,
+    "eye_down": 0.3,
+    "max_zoom": 1.6,
+    "scene_cut": 0.3,
+    "two_people": "split",
+    "split_min_gap": 0.25,
+    "split_seconds_min": 1.0,
+    "pane_face": 0.3,
+    "pane_eye_down": 0.38,
+    "divider": null,
+    "_about": "program-feed mode only. safe_bottom: keep this bottom share of the source out of face crops (a burned-in bar). min_face: smaller faces are crowd, not people. face / eye_down: a single speaker's face height and eye line in the 9:16 frame. max_zoom: over a full-height crop (the program is often 720p). scene_cut: ffmpeg scene score that counts as the program's own cut. two_people: \"split\" or \"talker\" (crop on whoever's mouth moves). Split: two faces at least split_min_gap of the frame apart, for split_seconds_min or longer, become a stacked split with pane_face / pane_eye_down per half. divider: passed to the split as is ({color, px, tag})"
+  },
+  "fixed": {
+    "crops": { "_open": true },
+    "alternate": [],
+    "_about": "fixed-crops mode only. crops: {name: {zoom, cx, top_px}}; zoom over a frame-filling picture, cx where its centre sits across the frame (0.5 = centred), top_px its top edge on a 1920-high frame (null = centred). alternate: crop names taken section by section; a section heading with {name} in it picks that crop"
+  }
+}

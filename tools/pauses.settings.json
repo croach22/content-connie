@@ -1,0 +1,19 @@
+{
+  "_about": "pauses.py: closes the pauses in a cut. A pack changes these in <pack>/look/pauses.json, a project in <footage>/edit/look/pauses.json.",
+  "max_pause": 0.25,
+  "_max_pause": "seconds: a pause between two words longer than this is closed",
+  "after": 0.14,
+  "_after": "seconds of the pause kept after the last word before it",
+  "before": 0.1,
+  "_before": "seconds of the pause kept before the next word",
+  "breaths": false,
+  "_breaths": "false: a cut lands only in real silence (the shared edge scan). true: breath and mouth noise count as pause too; a cut there sits at the quietest point and gets breath_fade",
+  "breath_db": 22.0,
+  "_breath_db": "with breaths on: sound up to this many dB over room tone counts as breath, not voice (speech sits 25-40 dB up)",
+  "breath_fade": 0.03,
+  "_breath_fade": "seconds of audio fade either side of a cut made in breath, so it doesn't click",
+  "guard": true,
+  "_guard": "true: no pause is closed beside a word Whisper stamped under 0.06 s long (its sound isn't where the stamp says), and an edge whose 30 ms carries pitch counts as voice, never silence or breath. On for every video: an accuracy safeguard, not a matter of taste",
+  "recheck": false,
+  "_recheck": "true: every join closed is transcribed twice, with the pause in and closed; a join that loses a word (fillers aside) goes back to compile's edges; a split inside one piece hears each side alone. Off by default; a pack turns it on."
+}

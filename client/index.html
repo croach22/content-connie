@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip review</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Clip review: watch, leave notes, approve. Shows only what the bundle sends; ships to clients as is. -->
+<header class="top">
+  <div class="logo" id="logo"></div><b id="brand"></b><span class="sep">/</span><span class="crumb" id="show"></span>
+  <button class="me" id="me"></button>
+</header>
+<div class="app">
+  <aside class="side"><button class="ep" id="gohome"><span class="t">All clips</span><span class="s" id="homesub"></span></button><div class="label eplabel">Episodes</div><nav id="eps"></nav></aside>
+  <main>
+    <div id="empty" class="emptyall hidden">Nothing to review yet. New clips show up here as soon as they're ready.</div>
+    <div id="home" class="hidden">
+      <div class="head"><h1>Your clips</h1><p class="sub" id="homeintro"></p></div>
+      <div id="groups"></div>
+    </div>
+    <div id="page">
+      <div class="head"><div><h1 id="eptitle"></h1><p class="sub" id="epsub"></p></div></div>
+      <div class="tabs">
+        <button class="tab on" data-v="clips">Clips<span id="nclips"></span></button>
+        <button class="tab" data-v="captions">Captions<span id="ncaps"></span></button>
+      </div>
+
+      <section id="v-clips" class="review">
+        <div class="card" id="slot-clips">
+          <div id="player">
+            <video id="vid" playsinline preload="metadata"></video>
+            <div class="ctrl">
+              <button class="play" id="play" aria-label="Play or pause">▶</button>
+              <div class="scrub" id="scrub" role="slider" aria-label="Clip time" tabindex="0"><div class="rail"></div><div class="band hidden" id="band"></div><div class="fill" id="fill"></div><div id="marks"></div></div>
+              <span class="time" id="time">0:00 / 0:00</span>
+            </div>
+          </div>
+          <div class="meta">
+            <div><h2 id="title"></h2><p id="sub"></p></div>
+            <div class="acts"><a class="btn" id="dl">Download</a><button class="btn primary" id="approve">Looks good</button></div>
+          </div>
+        </div>
+        <div class="card thread">
+          <div class="thead"><b>Notes</b><span id="ncount"></span></div>
+          <div class="notes" id="notes"></div>
+          <form class="compose" id="compose">
+            <div class="replying hidden" id="replying"><span id="replytext"></span><button type="button" id="cancelreply">Cancel</button></div>
+            <textarea id="text" placeholder="Leave a note at this moment…" maxlength="2000"></textarea>
+            <div class="crow"><span id="pin">Pinned to <span class="tc" id="at">0:00</span><button type="button" class="clear hidden" id="clearrange">Clear range</button></span><button class="btn primary" type="submit" id="post">Post note</button></div>
+            <p class="hint">To note a stretch instead of one moment, press I where it starts and O where it ends. Space plays, arrows step a frame.</p>
+            <p class="err" id="err"></p>
+          </form>
+        </div>
+        <div class="strip" id="strip"></div>
+      </section>
+
+      <section id="v-captions" class="caps hidden">
+        <div class="card">
+          <div class="thead"><b id="ctitle"></b><span>Click a line to play from there</span></div>
+          <div class="lines" id="lines"></div>
+        </div>
+        <div class="side2">
+          <div class="card" id="slot-captions"></div>
+          <div class="card style">
+            <dl class="spec">
+              <div><dt>Style</dt><dd>White pill, one line</dd></div>
+              <div><dt>Font</dt><dd>Manrope Semibold</dd></div>
+              <div><dt>Highlight</dt><dd>Words darken as spoken</dd></div>
+              <div><dt>Lines</dt><dd id="ccount"></dd></div>
+            </dl>
+            <div class="acts"><button class="btn" id="srt">Download .srt</button><button class="btn" id="txt">Copy text</button></div>
+            <p class="hint">Captions are starter drafts. They're burned into each clip, and the .srt is here if your team wants to restyle or re-time them.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal hidden" id="namebox" role="dialog" aria-modal="true" aria-labelledby="nametitle">
+  <form class="card dialog" id="nameform">
+    <h3 id="nametitle">Your name</h3>
+    <p>Shown next to your notes so the editors know who asked.</p>
+    <input id="name" maxlength="60" autocomplete="name" placeholder="e.g. Alex Smith">
+    <div class="acts"><button type="button" class="btn" id="namecancel">Cancel</button><button class="btn primary">Continue</button></div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

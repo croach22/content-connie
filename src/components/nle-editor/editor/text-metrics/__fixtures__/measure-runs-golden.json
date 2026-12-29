@@ -1,0 +1,268 @@
+[
+  {
+    "name": "body one line",
+    "runs": [
+      {
+        "family": "Inter",
+        "weight": 600,
+        "sizePx": 46,
+        "letterSpacingPx": -0.92,
+        "text": "the take rate is insane"
+      }
+    ],
+    "maxWidthPx": 860,
+    "lineHeight": 1.08,
+    "expected": {
+      "widthPx": 465.48,
+      "heightPx": 49.68,
+      "estimated": false,
+      "lines": [
+        {
+          "widthPx": 465.48,
+          "heightPx": 49.68,
+          "text": "the take rate is insane"
+        }
+      ]
+    }
+  },
+  {
+    "name": "body wraps",
+    "runs": [
+      {
+        "family": "Inter",
+        "weight": 600,
+        "sizePx": 46,
+        "letterSpacingPx": -0.92,
+        "text": "and nobody is talking about the real reason it worked"
+      }
+    ],
+    "maxWidthPx": 600,
+    "lineHeight": 1.08,
+    "expected": {
+      "widthPx": 588.1,
+      "heightPx": 99.36,
+      "estimated": false,
+      "lines": [
+        {
+          "widthPx": 588.1,
+          "heightPx": 49.68,
+          "text": "and nobody is talking about"
+        },
+        {
+          "widthPx": 527.43,
+          "heightPx": 49.68,
+          "text": "the real reason it worked"
+        }
+      ]
+    }
+  },
+  {
+    "name": "lockup lead hero tail",
+    "runs": [
+      {
+        "family": "Inter",
+        "weight": 600,
+        "sizePx": 46,
+        "letterSpacingPx": -0.92,
+        "text": "this is "
+      },
+      {
+        "family": "Playfair Display",
+        "weight": 900,
+        "style": "italic",
+        "sizePx": 180,
+        "text": "Milk Road"
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "sizePx": 46,
+        "letterSpacingPx": -0.92,
+        "text": " for real"
+      }
+    ],
+    "maxWidthPx": 972,
+    "lineHeight": 1,
+    "expected": {
+      "widthPx": 610.08,
+      "heightPx": 360,
+      "estimated": false,
+      "lines": [
+        {
+          "widthPx": 526.88,
+          "heightPx": 180,
+          "text": "this is Milk"
+        },
+        {
+          "widthPx": 610.08,
+          "heightPx": 180,
+          "text": "Road for real"
+        }
+      ]
+    }
+  },
+  {
+    "name": "glued runs",
+    "runs": [
+      {
+        "family": "Inter",
+        "weight": 600,
+        "sizePx": 46,
+        "letterSpacingPx": -0.92,
+        "text": "half"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": 900,
+        "style": "italic",
+        "sizePx": 90,
+        "text": "way"
+      }
+    ],
+    "maxWidthPx": 400,
+    "lineHeight": 1.1,
+    "expected": {
+      "widthPx": 237.51,
+      "heightPx": 99,
+      "estimated": false,
+      "lines": [
+        {
+          "widthPx": 237.51,
+          "heightPx": 99,
+          "text": "half way"
+        }
+      ]
+    }
+  },
+  {
+    "name": "tiktok sans caps",
+    "runs": [
+      {
+        "family": "TikTok Sans",
+        "weight": 700,
+        "sizePx": 72,
+        "text": "THE ALMOST THE RISE"
+      }
+    ],
+    "maxWidthPx": 860,
+    "lineHeight": 1.15,
+    "expected": {
+      "widthPx": 813.67,
+      "heightPx": 82.8,
+      "estimated": false,
+      "lines": [
+        {
+          "widthPx": 813.67,
+          "heightPx": 82.8,
+          "text": "THE ALMOST THE RISE"
+        }
+      ]
+    }
+  },
+  {
+    "name": "punctuation",
+    "runs": [
+      {
+        "family": "Oswald",
+        "weight": 600,
+        "sizePx": 64,
+        "text": "“Wait—really?” it’s 100%…"
+      }
+    ],
+    "maxWidthPx": 860,
+    "lineHeight": 1.2,
+    "expected": {
+      "widthPx": 711.04,
+      "heightPx": 76.8,
+      "estimated": false,
+      "lines": [
+        {
+          "widthPx": 711.04,
+          "heightPx": 76.8,
+          "text": "“Wait—really?” it’s 100%…"
+        }
+      ]
+    }
+  },
+  {
+    "name": "nearest weight",
+    "runs": [
+      {
+        "family": "Inter",
+        "weight": 650,
+        "sizePx": 50,
+        "text": "nearest weight"
+      }
+    ],
+    "maxWidthPx": 860,
+    "lineHeight": 1.2,
+    "expected": {
+      "widthPx": 360.16,
+      "heightPx": 60,
+      "estimated": false,
+      "lines": [
+        {
+          "widthPx": 360.16,
+          "heightPx": 60,
+          "text": "nearest weight"
+        }
+      ]
+    }
+  },
+  {
+    "name": "unknown font estimates",
+    "runs": [
+      {
+        "family": "Not A Font",
+        "weight": 400,
+        "sizePx": 40,
+        "text": "estimated width"
+      }
+    ],
+    "maxWidthPx": 860,
+    "lineHeight": 1.2,
+    "expected": {
+      "widthPx": 330,
+      "heightPx": 48,
+      "estimated": true,
+      "lines": [
+        {
+          "widthPx": 330,
+          "heightPx": 48,
+          "text": "estimated width"
+        }
+      ]
+    }
+  },
+  {
+    "name": "long word overflows",
+    "runs": [
+      {
+        "family": "Inter",
+        "weight": 600,
+        "sizePx": 46,
+        "letterSpacingPx": -0.92,
+        "text": "supercalifragilisticexpialidocious ok"
+      }
+    ],
+    "maxWidthPx": 300,
+    "lineHeight": 1.08,
+    "expected": {
+      "widthPx": 702.99,
+      "heightPx": 99.36,
+      "estimated": false,
+      "lines": [
+        {
+          "widthPx": 702.99,
+          "heightPx": 49.68,
+          "text": "supercalifragilisticexpialidocious"
+        },
+        {
+          "widthPx": 52.36,
+          "heightPx": 49.68,
+          "text": "ok"
+        }
+      ]
+    }
+  }
+]

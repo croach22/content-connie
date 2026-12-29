@@ -1,0 +1,7 @@
+.cache
+node_modules
+.claude/settings.local.json
+projects/*.mp4
+projects/*.xml
+.venv
+__pycache__

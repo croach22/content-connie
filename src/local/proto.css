@@ -1,0 +1,314 @@
+/* The menu pages' rules, lifted from the design prototype's home.css as they are, so a page reads the same as its
+   design. Scoped under .proto, whose tokens point at the editor's own; keep rules here verbatim when porting more. */
+.proto { --panel: var(--app-surface); --well: var(--app-well); --hair: var(--app-hairline); --text: rgb(var(--app-ink-rgb)); --text-2: var(--app-ink-2); --text-3: var(--app-ink-3); --accent: var(--app-accent); --canvas: var(--app-canvas); --primary: var(--app-primary); --on-primary: #fff; --ease: cubic-bezier(.2,.8,.2,1); --t1: 120ms; --t2: 200ms; --t3: 400ms; --hair-2: #DCDCE0; --shadow: 0 8px 30px rgba(0,0,0,0.06); color: var(--text); font: 400 15px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+.proto .page-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.proto .page-head h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; margin: 0; }
+.proto .page-head .sub { color: var(--text-2); font-size: 14px; }
+.proto .page-head .fill { flex: 1; }
+
+/* Workflows */
+.proto .wfc { border: 1px solid var(--hair); border-radius: 16px; padding: 20px 22px 22px; margin-bottom: 16px; background: var(--panel); }
+.proto .wfc-h { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
+.proto .wfc-h h2 { font-size: 17px; font-weight: 600; margin: 0 0 3px; letter-spacing: -.01em; }
+.proto .wfc-k { font-size: 12.5px; color: var(--text-3); }
+.proto .wfc-h .fill { flex: 1; }
+.proto .wfc-io { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-2); }
+.proto .wfc-io i { font-style: normal; color: var(--text-3); }
+.proto .wfc-line { display: grid; gap: 18px; }
+.proto .wst { min-width: 0; display: flex; flex-direction: column; }
+.proto .wst .fr { width: 100%; border-radius: 10px; background: var(--well) center/cover; position: relative; overflow: hidden; margin-bottom: 12px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.proto .wst .fr.snd::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
+.proto .wst .wv { position: absolute; left: 12px; right: 12px; bottom: 9px; height: 22px; background: center/100% 100% no-repeat; filter: invert(1) brightness(1.7); }
+.proto .wst-n { display: flex; align-items: baseline; gap: 7px; font-weight: 600; font-size: 13.5px; }
+.proto .wst-n span { font-size: 11.5px; color: var(--text-3); font-weight: 500; font-variant-numeric: tabular-nums; }
+.proto .wst-d { font-size: 12.5px; color: var(--text-2); line-height: 1.45; margin-top: 3px; flex: 1; }
+.proto .wst-g { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hair); }
+.proto .wst-g i { width: 9px; height: 9px; margin: 0 3px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 700 8.5px/1 Inter, sans-serif; flex: none; }
+.proto .wst.auto .wst-g { color: var(--text-3); font-weight: 400; }
+.proto .wst.auto .wst-g i { width: 9px; height: 9px; margin: 0 3px; border: 1.5px solid var(--text-3); box-sizing: border-box; }
+/* Not in the design: real pack names can be long, so the name column shrinks and from → to stays on one line. */
+.proto .wfc-h > div:first-child { min-width: 0; }
+.proto .wfc-io { flex: none; white-space: nowrap; }
+
+/* Library tree (Brand uses it too) */
+.proto .lib { display: grid; grid-template-columns: 270px minmax(0,1fr); gap: 26px; }
+.proto .tree { font-size: 13.5px; }
+.proto .tree h4 { font-size: 11.5px; color: var(--text-3); font-weight: 500; margin: 0 0 6px 8px; text-transform: none; }
+.proto .tree h4 + .ti { margin-top: 0; }
+.proto .ti { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 9px; cursor: pointer; color: var(--text-2); }
+.proto .ti svg { width: 16px; height: 16px; flex: none; }
+.proto .ti:hover { background: var(--well); color: var(--text); }
+.proto .ti.on { background: var(--well); color: var(--text); font-weight: 500; }
+.proto .ti.sub { padding-left: 30px; }
+.proto .ti .n { margin-left: auto; font-size: 12px; color: var(--text-3); }
+.proto .tree .gap { height: 18px; }
+.proto .lib .tree a.ti { text-decoration: none; }
+.proto .lib { grid-template-columns: 230px minmax(0,1fr); }
+.proto .lb-empty { display: flex; gap: 12px; align-items: flex-start; max-width: 560px; font-size: 14px; line-height: 1.5; color: var(--text-2); padding: 18px; border-radius: 14px; background: var(--canvas); }
+.proto .lb-empty b { color: var(--text); font-weight: 600; }
+.proto .lb-empty .btn-s { margin-top: 10px; }
+.proto .lb-empty .cv { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--primary); color: var(--on-primary); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.proto .lb-p { margin: 4px 0 14px; font-size: 14px; color: var(--text-2); }
+
+/* Brand */
+.proto .lib.br { margin-top: 6px; }
+.proto .br-head { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+.proto .br-head h2 { font-size: 22px; font-weight: 600; margin: 0 0 3px; letter-spacing: -.01em; }
+.proto .br-logo { width: 76px; height: 76px; border-radius: 14px; background: var(--well) center/72% no-repeat; border: 1px solid var(--hair); flex: none; }
+.proto .br-logo.dark { background-color: #141416; }
+.proto .br-sec { margin-bottom: 30px; }
+.proto .br-sec h3 { display: flex; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 600; color: var(--text-2); margin: 0 0 12px; }
+.proto .br-sec .lb-p { margin: -6px 0 14px; }
+.proto .br-more { margin-left: auto; font-weight: 500; font-size: 12.5px; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 2px; }
+.proto .br-more svg { width: 12px; height: 12px; }
+.proto .br-look { display: flex; flex-wrap: wrap; gap: 10px; }
+.proto .br-sw, .proto .br-font { display: grid; grid-template-rows: 64px auto auto; width: 132px; border: 1px solid var(--hair); border-radius: 12px; overflow: hidden; background: var(--panel); }
+.proto .br-sw i { border-bottom: 1px solid var(--hair); }
+.proto .br-sw b, .proto .br-font b { font-size: 12.5px; font-weight: 600; padding: 8px 10px 0; }
+.proto .br-sw span, .proto .br-font span:last-child { font-size: 11.5px; color: var(--text-3); padding: 2px 10px 9px; font-variant-numeric: tabular-nums; }
+.proto .br-font > span:first-child { display: grid; place-items: center; font-size: 30px; background: var(--well); border-bottom: 1px solid var(--hair); color: var(--text); }
+.proto .cap-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+.proto .cap-card { display: grid; grid-template-columns: auto 230px; gap: 16px; border: 1px solid var(--hair); border-radius: 14px; padding: 12px; background: var(--panel); }
+.proto .cap-card .pv { position: relative; height: 250px; border-radius: 10px; background: #111 center/cover; overflow: hidden; }
+.proto .cap-card .pv span { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+.proto .cap-t { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
+.proto .cap-t b { font-size: 14px; font-weight: 600; }
+.proto .cap-t .quiet { font-size: 12.5px; }
+.proto .cap-t ul { margin: 10px 0 0; padding-left: 16px; font-size: 12.5px; line-height: 1.6; color: var(--text-2); }
+.proto .br-files { display: flex; flex-wrap: wrap; gap: 10px; }
+.proto .br-files a { width: 84px; height: 84px; border-radius: 12px; border: 1px solid var(--hair); background: var(--well) center/78% no-repeat; }
+.proto .br-files a.dark { background-color: #141416; }
+.proto .quiet { color: var(--text-3); }
+/* The editor's CSS reset drops list bullets; the design keeps them. */
+.proto .cap-t ul { list-style: disc; }
+/* A caption over the preview still, drawn from the account's real caption look (the design's .cap-rym/.cap-endo). */
+.proto .cap-card .pv span.cap { top: 50%; transform: translateY(-50%); line-height: 1; paint-order: stroke fill; }
+/* Not in the design: a landscape caption still stacks above its words, since side by side they overlap. */
+.proto .cap-card.wide { grid-template-columns: minmax(0, 1fr); width: 360px; gap: 10px; }
+.proto .cap-card.wide .pv { height: auto; }
+
+/* Inspiration */
+.proto .tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px 16px; }
+.proto .tcard { cursor: pointer; }
+.proto .tcard .pic { aspect-ratio: 3/4; border-radius: 12px; background: var(--well) center/cover; position: relative; overflow: hidden; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--t1) var(--ease); }
+.proto .tcard.on .pic { outline-color: var(--text); }
+.proto .tcard .scrub { position: absolute; inset: 0; background-repeat: no-repeat; opacity: 0; }
+.proto .tcard:hover .scrub.ready { opacity: 1; }
+.proto .tcard .tag { position: absolute; left: 7px; top: 7px; background: rgba(255,255,255,.92); border-radius: 6px; font-size: 10.5px; font-weight: 600; padding: 1px 6px; font-variant-numeric: tabular-nums; }
+.proto .tcard .nm { font-weight: 500; margin-top: 8px; font-size: 13.5px; }
+.proto .tcard .meta { font-size: 12px; color: var(--text-2); line-height: 1.35; }
+.proto .tcard { all: unset; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; }
+.proto .tcard .tplay { position: absolute; left: 7px; bottom: 7px; display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,.94); border-radius: 999px; font-size: 11.5px; font-weight: 600; padding: 3px 9px 3px 6px; opacity: 0; transition: opacity var(--t1) var(--ease); }
+.proto .tcard .tplay svg { width: 12px; height: 12px; }
+.proto .tcard:hover .tplay, .proto .tcard:focus-visible .tplay { opacity: 1; }
+
+/* Left menu and ⌘K */
+.proto .side { display: flex; flex-direction: column; gap: 1px; padding: 6px 10px 4px 14px; min-height: 0; }
+.proto .side-brand { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px; margin-bottom: 10px; font-weight: 600; font-size: 15px; }
+.proto .ph-name { line-height: 1.2; }
+.proto .nav { height: 36px; display: flex; align-items: center; gap: 11px; padding: 0 10px; border-radius: 10px; color: var(--text-2); font-size: 14px; font-weight: 500;
+  transition: background var(--t1) var(--ease), color var(--t1) var(--ease); }
+.proto .nav svg { width: 18px; height: 18px; }
+.proto .nav:hover { background: rgba(0,0,0,.045); color: var(--text); }
+.proto .nav.on { background: var(--panel); color: var(--text); box-shadow: 0 0 0 1px var(--hair); }
+.proto .side-sep { height: 1px; background: var(--hair); margin: 10px 10px; }
+.proto .side-fill { flex: 1; }
+.proto .nav-k { width: 100%; }
+.proto .nav-k .kbd { margin-left: auto; }
+.proto .palette-h { position: fixed; inset: 0; background: rgba(17,17,19,.18); z-index: 90; display: flex; justify-content: center; align-items: flex-start; padding-top: 14vh; }
+.proto .palette-h[hidden] { display: none; }
+.proto .pal-card { width: 560px; background: var(--panel); border-radius: 18px; box-shadow: 0 24px 70px rgba(0,0,0,.2); overflow: hidden; }
+.proto .pal-search { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--hair); }
+.proto .pal-search input { flex: 1; border: 0; outline: 0; font-size: 15px; }
+.proto .pal-list { max-height: 50vh; overflow: auto; padding: 6px; }
+.proto .pal-g { font-size: 11.5px; color: var(--text-3); padding: 8px 10px 4px; }
+.proto .pal-i { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 9px; font-size: 14px; cursor: pointer; }
+.proto .pal-i.on, .proto .pal-i:hover { background: var(--well); }
+.proto .pal-i svg { width: 16px; height: 16px; color: var(--text-2); }
+.proto .kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px; background: var(--well); color: var(--text-2); font-size: 11px; font-weight: 500; }
+.proto .mark { width: 22px; height: 22px; border-radius: 7px; background: var(--primary); position: relative; flex: none; }
+.proto .mark::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 2px solid var(--canvas); }
+/* The editor's reset styles buttons and inputs differently from the design's page. */
+.proto button.nav { width: 100%; text-align: left; }
+.proto .pal-search input { background: none; }
+.proto svg { width: 18px; height: 18px; flex: none; }
+/* Home: hero, composer, Connie's line and the recent posters */
+.proto .sec-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--text); }
+.proto .sec-h .quiet { font-weight: 400; }
+.proto .sec-h .more { margin-left: auto; font-weight: 500; color: var(--text-2); display: inline-flex; align-items: center; gap: 2px; }
+.proto .sec-h .more svg { width: 14px; height: 14px; }
+.proto .sec-h .more:hover { color: var(--text); }
+.proto .btn-s { height: 30px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;
+  background: var(--panel); border: 1px solid var(--hair); transition: border-color var(--t1) var(--ease), background var(--t1) var(--ease); white-space: nowrap; }
+.proto .btn-s:hover { border-color: var(--hair-2); background: #FAFAFA; }
+.proto .btn-s.dark { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.proto .btn-s.dark:hover { background: #26262a; }
+.proto .btn-s.ghost { border-color: transparent; background: none; color: var(--text-2); }
+.proto .btn-s.ghost:hover { color: var(--text); background: rgba(0,0,0,.04); }
+.proto .btn-s svg { width: 15px; height: 15px; }
+.proto .hero { text-align: center; padding-top: 120px; transition: padding var(--t3) var(--ease); }
+.proto .hero h1 { font-size: 56px; line-height: 1.05; letter-spacing: -.035em; font-weight: 600; margin: 0; }
+.proto .hero .promise { color: var(--text-2); margin: 12px 0 0; font-size: 15.5px; }
+.proto .composer-h { position: relative; max-width: 760px; margin: 30px auto 0; background: var(--panel); border: 1px solid var(--hair); border-radius: 22px;
+  box-shadow: var(--shadow); padding: 14px 14px 12px; transition: transform var(--t2) var(--ease), box-shadow var(--t2) var(--ease), border-color var(--t2) var(--ease); }
+.proto .c-field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 52px; padding: 4px 6px; font-size: 16px; }
+.proto .c-field input { flex: 1; min-width: 200px; border: 0; outline: 0; background: none; font-size: 16px; padding: 8px 0; }
+.proto .c-field input::placeholder { color: var(--text-3); }
+.proto .c-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.proto .c-row .fill { flex: 1; }
+.proto .c-add { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; color: var(--text-2); border: 1px solid var(--hair); }
+.proto .c-add:hover { color: var(--text); border-color: var(--hair-2); }
+.proto .c-start { height: 38px; padding: 0 18px; border-radius: 999px; background: var(--primary); color: #fff; font-weight: 500; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; transition: opacity var(--t1) var(--ease), transform var(--t1) var(--ease); }
+.proto .c-start:active { transform: scale(.97); }
+.proto .c-start[disabled] { opacity: .28; cursor: default; }
+.proto .phrases { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 0; }
+.proto .composer-h:not(:focus-within):not(.has-stuff) .phrases { display: none; }
+.proto .phrase { height: 30px; padding: 0 12px; border-radius: 999px; background: var(--well); color: var(--text-2); font-size: 13px; font-weight: 500; transition: background var(--t1) var(--ease), color var(--t1) var(--ease); }
+.proto .phrase:hover { background: #E6E6EA; color: var(--text); }
+.proto .agent-line { max-width: 760px; margin: 14px auto 0; display: flex; align-items: center; gap: 10px; min-height: 30px; font-size: 13.5px; color: var(--text-2); padding: 0 18px; }
+.proto .agent-line .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); flex: none; }
+.proto .agent-line.ok .dot { background: var(--text); }
+.proto .agent-line.work .dot { background: var(--accent); animation: proto-pulse 1.6s ease-in-out infinite; }
+.proto .agent-line.talk { color: var(--text); }
+.proto .agent-line .acts { display: inline-flex; gap: 6px; margin-left: 6px; }
+@keyframes proto-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+.proto .recent { margin-top: 40px; }
+.proto .posters { display: flex; gap: 14px; align-items: flex-end; }
+.proto .poster { position: relative; cursor: pointer; flex: none; }
+.proto .posters { overflow: hidden; padding: 4px 2px 6px; margin: -4px -2px 0; }
+.proto .poster .pic { height: 156px; border-radius: 14px; background: var(--well) center/cover no-repeat; position: relative; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05); transition: transform var(--t2) var(--ease), box-shadow var(--t2) var(--ease); }
+.proto .poster .pic.w169 { aspect-ratio: 4 / 3; }
+.proto .poster .pic.w916 { aspect-ratio: 9 / 16; }
+.proto .poster:hover .pic { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.proto .poster .scrub { position: absolute; inset: 0; background-repeat: no-repeat; opacity: 0; }
+.proto .poster:hover .scrub.ready { opacity: 1; }
+.proto .poster .stepline { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 3px; align-items: center; padding: 6px 8px; border-radius: 9px;
+  background: rgba(255,255,255,.92); font-size: 11px; font-weight: 500; opacity: 0; transform: translateY(4px); transition: opacity var(--t2) var(--ease), transform var(--t2) var(--ease); }
+.proto .poster:hover .stepline { opacity: 1; transform: none; }
+.proto .stepline i { flex: 1; height: 3px; border-radius: 3px; background: #D9D9DE; }
+.proto .stepline i.done { background: var(--text); }
+.proto .stepline i.now { background: var(--accent); }
+.proto .stepline span { margin-left: 6px; white-space: nowrap; color: var(--text); }
+.proto .poster .nm { margin-top: 9px; font-size: 13.5px; font-weight: 500; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proto .poster .meta { font-size: 12.5px; color: var(--text-2); }
+.proto .poster .tag { position: absolute; left: 8px; top: 8px; background: rgba(255,255,255,.92); border-radius: 7px; font-size: 11px; font-weight: 600; padding: 2px 7px; }
+.proto .poster .nm, .proto .poster .meta { width: 0; min-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: none; }
+.proto .recent .posters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px; align-items: start; }
+.proto .recent .poster .pic { height: auto; width: 100%; }
+.proto .recent .poster .nm, .proto .recent .poster .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The prototype's Home once projects exist; the page shell already gives 36px of the 54px top. */
+.proto .hero { padding-top: 18px; }
+.proto .hero h1 { font-size: 40px; }
+.proto .c-field textarea { flex: 1; min-width: 200px; border: 0; outline: 0; background: none; font-size: 16px; padding: 8px 0; resize: none; field-sizing: content; max-height: 220px; }
+.proto .c-field textarea::placeholder { color: var(--text-3); }
+.proto .c-start svg, .proto .c-add svg { width: 16px; height: 16px; }
+.proto .drop-hint { font-size: 12.5px; color: var(--text-3); margin-left: 4px; }
+.proto .poster { display: block; }
+.proto .poster .pic.blank { background: repeating-linear-gradient(135deg, #F1F1F3 0 8px, #EBEBEE 8px 16px); }
+/* Projects: views switch, grid cards, list table and board */
+.proto .seg-h { display: inline-flex; background: var(--well); border-radius: 11px; padding: 3px; gap: 2px; }
+.proto .seg-h button { height: 30px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; }
+.proto .seg-h button svg { width: 15px; height: 15px; }
+.proto .seg-h button.on { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.proto .board { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 12px; align-items: start; }
+.proto .col { background: var(--canvas); border-radius: 14px; padding: 10px; min-height: 420px; transition: background var(--t1) var(--ease); }
+.proto .col.over { background: #E9E9EC; }
+.proto .col-h { display: flex; align-items: baseline; gap: 6px; font-size: 13px; font-weight: 600; padding: 2px 4px 10px; }
+.proto .col-h .quiet { font-weight: 400; }
+.proto .col-empty { font-size: 12.5px; color: var(--text-3); padding: 6px 4px; }
+.proto .pcard { background: var(--panel); border-radius: 12px; border: 1px solid var(--hair); padding: 8px; margin-bottom: 10px; cursor: pointer; transition: box-shadow var(--t1) var(--ease), border-color var(--t1) var(--ease); }
+.proto .pcard:hover { border-color: var(--hair-2); box-shadow: 0 6px 18px rgba(0,0,0,.07); }
+.proto .pcard.dragging { opacity: .45; }
+.proto .pcard .pp { height: 96px; border-radius: 8px; background: var(--well) center/cover; display: flex; align-items: flex-end; padding: 6px; font-size: 11.5px; color: var(--text-2); }
+.proto .pcard .pp.blank { background: repeating-linear-gradient(135deg, #F1F1F3 0 8px, #EBEBEE 8px 16px); }
+.proto .pcard .pn { font-size: 13.5px; font-weight: 500; margin: 8px 2px 1px; line-height: 1.3; }
+.proto .pcard .pw { font-size: 12px; color: var(--text-3); margin: 0 2px; }
+.proto .dots6 { display: flex; gap: 4px; margin: 8px 2px 2px; align-items: center; }
+.proto .dots6 i { width: 7px; height: 7px; border-radius: 50%; background: #E1E1E5; }
+.proto .dots6 i.has { background: var(--text); }
+.proto .dots6 i.here { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--text); }
+.proto .pcard .pc { font-size: 11.5px; color: var(--text-2); margin: 3px 2px 0; }
+.proto .pcard .pwait { font-size: 12px; font-weight: 500; margin: 5px 2px 0; display: flex; align-items: center; gap: 6px; }
+.proto .pcard .pwait::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.proto .pcard .pdate { font-size: 11.5px; color: var(--text-2); margin: 4px 2px 0; }
+.proto .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.proto .tbl th { text-align: left; font-size: 12px; color: var(--text-3); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--hair); }
+.proto .tbl td { padding: 9px 10px; border-bottom: 1px solid var(--hair); }
+.proto .tbl tr.grp td { font-weight: 600; padding-top: 18px; border-bottom: 0; }
+.proto .tbl tr.v { cursor: pointer; }
+.proto .tbl tr.v:hover td { background: #FAFAFB; }
+.proto .tbl .th { width: 44px; height: 28px; border-radius: 6px; background: var(--well) center/cover; display: inline-block; vertical-align: middle; }
+.proto .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px 18px; }
+.proto .pcard.is-grid { border: 0; padding: 0; background: none; margin: 0; }
+.proto .pcard.is-grid:hover { box-shadow: none; }
+.proto .pcard.is-grid .pp { height: auto; aspect-ratio: 4/3; border-radius: 12px; }
+.proto .pcard.is-grid .pn { margin: 10px 0 1px; font-size: 14.5px; }
+.proto .pcard .pa { font-size: 12.5px; color: var(--text-2); margin: 0 2px; }
+.proto .pcard.is-grid .pa { margin: 0; }
+.proto .pst { display: flex; align-items: center; gap: 8px; margin: 6px 2px 0; font-size: 12.5px; }
+.proto .pcard.is-grid .pst { margin: 6px 0 0; }
+.proto .pst b { font-weight: 500; background: var(--well); border-radius: 6px; padding: 1px 7px; font-size: 12px; }
+.proto .pwt { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.proto .pwt::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.proto .pcard { display: block; color: inherit; }
+.proto .tbl tr.v td:first-child { width: 64px; }
+/* Library: big search, folder tiles with a 2×2 cover, asset cards and search results */
+.proto .libsearch, .proto .bigsearch { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 1px solid var(--hair); border-radius: 14px; margin-bottom: 20px; background: var(--panel); }
+.proto .libsearch input, .proto .bigsearch input { flex: 1; border: 0; outline: 0; font-size: 15px; background: none; }
+.proto .bigsearch { height: 54px; font-size: 16px; border-radius: 16px; box-shadow: var(--shadow); }
+.proto .bigsearch input { font-size: 17px; }
+.proto .res-h { font-size: 13px; font-weight: 600; margin: 22px 0 10px; display: flex; align-items: baseline; gap: 8px; }
+.proto .res-h .quiet { font-weight: 400; }
+.proto .said { display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
+.proto .sr { display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--hair); cursor: pointer; }
+.proto .sr:hover { background: #FAFAFB; }
+.proto .sr .pic { width: 96px; height: 54px; border-radius: 8px; background: var(--well) center/cover; }
+.proto .sr .q { font-size: 14.5px; line-height: 1.4; }
+.proto .sr .q mark { background: rgb(var(--app-accent-rgb) / .14); color: inherit; border-radius: 3px; padding: 0 2px; }
+.proto .sr .srcl { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+.proto .none { color: var(--text-2); font-size: 14px; padding: 12px 0; }
+.proto .lb-q { margin-bottom: 14px; }
+.proto .lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px 16px; align-items: start; }
+.proto .lb-grid.wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.proto .lb-grid.gfx { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.proto .lb-card { all: unset; cursor: pointer; display: flex; flex-direction: column; min-width: 0; }
+.proto .lb-card .pic { border-radius: 12px; background: var(--well) center/cover; position: relative; overflow: hidden; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--t1) var(--ease); }
+.proto .lb-card:hover .pic, .proto .lb-card:focus-visible .pic { outline-color: var(--hair-2); }
+.proto .lb-card .pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.proto .lb-card.k-graphic .pic { background-size: contain; background-repeat: no-repeat; background-origin: content-box; padding: 16px; box-sizing: border-box; }
+.proto .lb-card .pic .wave { position: absolute; left: 14px; right: 14px; top: 50%; width: calc(100% - 28px); height: 44%; transform: translateY(-50%); object-fit: fill; opacity: .55; }
+.proto .lb-grid.aud .pic { aspect-ratio: 16/9; }
+.proto .lb-card .tag { position: absolute; left: 7px; top: 7px; background: rgba(255,255,255,.92); border-radius: 6px; font-size: 10.5px; font-weight: 600; padding: 1px 6px; font-variant-numeric: tabular-nums; }
+.proto .lb-card .tplay { position: absolute; left: 7px; bottom: 7px; display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,.94); border-radius: 999px; font-size: 11.5px; font-weight: 600; padding: 3px 9px 3px 7px; opacity: 0; transition: opacity var(--t1) var(--ease); }
+.proto .lb-card .tplay svg { width: 12px; height: 12px; }
+.proto .lb-card:hover .tplay, .proto .lb-card:focus-visible .tplay { opacity: 1; }
+.proto .lb-card .nm { font-weight: 500; margin-top: 8px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proto .lb-card .meta { font-size: 12px; color: var(--text-2); }
+.proto .lb-folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px; }
+.proto .lb-folder { all: unset; cursor: pointer; display: flex; flex-direction: column; min-width: 0; }
+.proto .lb-folder .cov { aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; background: var(--well); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--t1) var(--ease); }
+.proto .lb-folder:hover .cov, .proto .lb-folder:focus-visible .cov { outline-color: var(--hair-2); }
+.proto .lb-folder .cov i { background: var(--well) center/cover; }
+.proto .lb-folder .cov i.one { grid-column: 1 / -1; grid-row: 1 / -1; }
+.proto .lb-folder .cov i.gfx { background-size: 60% auto; background-repeat: no-repeat; }
+.proto .lb-folder .cov i.wave { display: flex; align-items: center; padding: 0 16px; }
+.proto .lb-folder .cov i.wave img { width: 100%; height: 40%; object-fit: fill; opacity: .5; }
+.proto .lb-folder .nm { font-weight: 500; margin-top: 8px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proto .lb-folder .meta { font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proto .lb-h2 { margin-bottom: 14px; }
+.proto .lb-h2 h2 { font-size: 19px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+.proto .lb-h2 .lb-p { margin: 3px 0 0; }
+.proto .bigsearch svg { width: 18px; height: 18px; color: var(--text-3); flex: none; }
+.proto .lb-folder .cov i.ico { display: grid; place-items: center; color: var(--text-3); }
+.proto .lb-card .pic.ico { display: grid; place-items: center; color: var(--text-3); }
+/* Settings: one row per setting */
+.proto .set-row { display: grid; grid-template-columns: 200px 1fr auto; gap: 14px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--hair); font-size: 14px; }
+.proto .set-row:first-of-type { border-top: 1px solid var(--hair); }
+.proto .set-row .k { color: var(--text-2); }
+.proto .mono { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--well); padding: 1px 5px; border-radius: 5px; color: var(--text); }
+/* An editable path reads as the prototype's mono value until it has focus. */
+.proto .set-in { width: 100%; height: 30px; padding: 0 8px; border-radius: 7px; border: 1px solid transparent; background: var(--well); font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); outline: 0; }
+.proto .set-in:hover { border-color: var(--hair); }
+.proto .set-in:focus { background: var(--panel); border-color: var(--text-3); }
+.proto .set-in::placeholder { color: var(--text-3); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-weight: 400; }

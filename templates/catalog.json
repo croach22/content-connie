@@ -1,0 +1,306 @@
+[
+  {
+    "id": "zoomin",
+    "name": "Zoom in",
+    "script": "yip.py",
+    "aspect": "4:3",
+    "accepts": [
+      "photo",
+      "video"
+    ],
+    "min": 4,
+    "most": 12,
+    "best": "8–12 photos or clips",
+    "blurb": "Each picture holds, then dives into a small picture inside it.",
+    "credit": {
+      "handle": "@olyabuslova",
+      "url": "https://www.instagram.com/reel/DgsrWTAt1og/"
+    },
+    "song": "Tame Impala, Let It Happen",
+    "fields": [
+      {
+        "flag": "--text",
+        "label": "Text",
+        "type": "choice",
+        "default": "sides",
+        "choices": [
+          "sides",
+          "center",
+          "none"
+        ]
+      },
+      {
+        "flag": "--left",
+        "label": "Left text",
+        "type": "text",
+        "default": "my 2026"
+      },
+      {
+        "flag": "--right",
+        "label": "Right text",
+        "type": "text",
+        "default": "in pictures"
+      },
+      {
+        "flag": "--center",
+        "label": "Centre text",
+        "type": "text",
+        "default": "My 2026"
+      },
+      {
+        "flag": "--seconds-per-item",
+        "label": "Seconds per picture",
+        "type": "number",
+        "default": 2,
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5
+      }
+    ]
+  },
+  {
+    "id": "zoomout",
+    "name": "Zoom out",
+    "script": "zoomout.py",
+    "aspect": "9:16",
+    "accepts": [
+      "photo",
+      "video"
+    ],
+    "min": 4,
+    "most": 10,
+    "best": "6–10 photos",
+    "blurb": "A flashing title card, then each shot pulls back to become a small picture inside the next.",
+    "credit": {
+      "handle": "@carsonsummitts",
+      "url": "https://www.instagram.com/reel/DgoPZ8pBenE/"
+    },
+    "song": "earfzilla, vintage vuitton",
+    "fields": [
+      {
+        "flag": "--title",
+        "label": "Title (up to 9 letters)",
+        "type": "text",
+        "default": "WHATS UP ★",
+        "maxLength": 9
+      },
+      {
+        "flag": "--seconds-per-item",
+        "label": "Seconds per picture",
+        "type": "number",
+        "default": 1.5,
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5
+      }
+    ]
+  },
+  {
+    "id": "keyhole",
+    "name": "Keyhole",
+    "script": "keyhole.py",
+    "aspect": "1:1",
+    "accepts": [
+      "video"
+    ],
+    "min": 4,
+    "most": 10,
+    "best": "6–10 video clips",
+    "blurb": "A window in the middle shows the next shot; on the beat it fills the frame.",
+    "credit": {
+      "handle": "@filmsupply",
+      "url": "https://www.instagram.com/reel/DgiCt-OhZgG/"
+    },
+    "song": "Brendon Moeller, Interstellar Small Talk",
+    "fields": [
+      {
+        "flag": "--layout",
+        "label": "Layout",
+        "type": "choice",
+        "default": "stacked",
+        "choices": [
+          "stacked",
+          "single"
+        ]
+      },
+      {
+        "flag": "--order",
+        "label": "Shot order",
+        "type": "choice",
+        "default": "given",
+        "choices": [
+          "given",
+          "color"
+        ]
+      },
+      {
+        "flag": "--seconds-per-shot",
+        "label": "Seconds per shot",
+        "type": "number",
+        "default": 1.5,
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5
+      }
+    ]
+  },
+  {
+    "id": "grid",
+    "name": "Year grid",
+    "script": "grid.py",
+    "aspect": "9:16",
+    "accepts": [
+      "photo"
+    ],
+    "min": 12,
+    "most": 90,
+    "best": "40–90 photos across the year",
+    "blurb": "A paper page with six two-month slots; each slot bursts through its photos.",
+    "credit": {
+      "handle": "@dashatorohova",
+      "url": "https://www.instagram.com/reel/DgubvAsOXrY/"
+    },
+    "song": "SOFY, Superfriend",
+    "fields": [
+      {
+        "flag": "--header-left",
+        "label": "Header, left",
+        "type": "text",
+        "default": "how things have changed"
+      },
+      {
+        "flag": "--header-center",
+        "label": "Header, centre",
+        "type": "text",
+        "default": "2026"
+      },
+      {
+        "flag": "--header-right",
+        "label": "Header, right",
+        "type": "text",
+        "default": "like crazy"
+      }
+    ]
+  },
+  {
+    "id": "pile",
+    "name": "Work pile",
+    "script": "pile.py",
+    "aspect": "9:16",
+    "accepts": [
+      "photo"
+    ],
+    "min": 6,
+    "most": 26,
+    "best": "1 full-length photo of you + 10–25 work images",
+    "blurb": "You cut out of your photo, your work piling up behind you, big text over everything.",
+    "credit": {
+      "handle": "@merccimakes",
+      "url": "https://www.instagram.com/reel/DfLqTq6CgLL/"
+    },
+    "song": "Airmow, FRAGMENTS",
+    "subject": true,
+    "fields": [
+      {
+        "flag": "--text",
+        "label": "Text (one word per line)",
+        "type": "text",
+        "default": "THIS IS MY WORK"
+      },
+      {
+        "flag": "--text-color",
+        "label": "Text colour",
+        "type": "text",
+        "default": "#dcff5c"
+      }
+    ]
+  },
+  {
+    "id": "crosscut",
+    "name": "Cross-cut",
+    "script": "crosscut.py",
+    "aspect": "9:16",
+    "accepts": [
+      "video"
+    ],
+    "min": 2,
+    "max": 4,
+    "best": "2 clips shot for it",
+    "editable": true,
+    "blurb": "Two takes cut back and forth on the beat, each one further along when it returns.",
+    "credit": {
+      "handle": "@ryangolson.rec",
+      "url": "https://www.instagram.com/reel/Dgc9aBNo3Tb/"
+    },
+    "song": "The original's own sound: render silent and pick it in Instagram",
+    "fields": [
+      {
+        "flag": "--picture",
+        "label": "Picture",
+        "type": "choice",
+        "default": "16:9",
+        "choices": [
+          "16:9",
+          "4:3",
+          "full"
+        ]
+      },
+      {
+        "flag": "--cut-beats",
+        "label": "Beats per cut",
+        "type": "number",
+        "default": 1,
+        "min": 0.5,
+        "max": 4,
+        "step": 0.5
+      },
+      {
+        "flag": "--length",
+        "label": "Length (seconds)",
+        "type": "number",
+        "default": 7,
+        "min": 3,
+        "max": 30,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "id": "montage",
+    "name": "Intro + montage",
+    "script": "montage.py",
+    "aspect": "16:9",
+    "accepts": [
+      "photo",
+      "video"
+    ],
+    "min": 4,
+    "most": 16,
+    "best": "1 intro clip + 6–15 clips",
+    "blurb": "An intro clip with its own sound, then a beat-cut, colour-graded montage.",
+    "credit": {
+      "handle": "@keganhertz",
+      "url": "https://www.instagram.com/reel/DgvkJHEB2_0/"
+    },
+    "song": "The original's own sound: render silent and pick it in Instagram",
+    "fields": [
+      {
+        "flag": "--grade",
+        "label": "Look",
+        "type": "choice",
+        "default": "warm",
+        "choices": [
+          "warm",
+          "teal",
+          "none"
+        ]
+      },
+      {
+        "flag": "--cut-beats",
+        "label": "Beats per shot (or a pattern like 2,1,1)",
+        "type": "text",
+        "default": "2"
+      }
+    ]
+  }
+]

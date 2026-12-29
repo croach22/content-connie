@@ -1,0 +1,34 @@
+{
+  "_about": "How a project's videos are made and approved. A pack changes it in <pack>/look/workflow.json, a project in <footage>/edit/look/workflow.json.",
+  "name": null,
+  "from": null,
+  "to": null,
+  "for": null,
+  "shape": null,
+  "approvers": null,
+  "steps": null,
+  "wave": null,
+  "_name": "Optional words for the Workflows page: the workflow's name, what it starts from and what it makes (e.g. Street interview, Raw interview footage, A 1:20 vertical episode). Left null, the page words them from the settings below.",
+  "_for": "Optional words after the pack's name on the Workflows page, e.g. built for the host.",
+  "_steps": "Optional: the Workflows page's filmstrip, one entry per step: {name, line (one sentence), approver (you, auto, or a person's name), still (a picture inside the pack, e.g. workflow/aroll.jpg, or null), sound (true draws the wave over it)}. shape is the stills' shape (9:16, 4:3, 1:1), approvers names each person's dot colour ({\"Vicky\": \"#C2410C\"}), wave is a waveform picture inside the pack. Left null, the page shows the steps worded from the settings below.",
+  "videos": "one",
+  "_videos": "one: a project is one video. many: a moments stage proposes several, each cut and finished on its own.",
+  "batch": [],
+  "_batch": "Project-wide stops before the per-video ones, in order: moments, cuts. Only with videos: many.",
+  "unit": "moments",
+  "_unit": "What one video is made from when Connie hasn't said: moments (a stretch of a long recording), scripts (one script matched to its takes), videos (a planned video made of many clips). Connie decides per project; this is the default and names the screens.",
+  "kinds": [
+    "moments",
+    "scripts",
+    "videos"
+  ],
+  "_kinds": "The batches Connie may decide on for a project: moments (a podcast to clip), scripts (a film day), videos (selects). Connie picks one per project and says why; an empty list keeps every project one video.",
+  "stops": [
+    "reframe",
+    "captions",
+    "memes"
+  ],
+  "_stops": "The per-video stops after the cut, in order.",
+  "finish": "each",
+  "_finish": "each: every video's stops are approved one video at a time. batch: one screen per stop for all videos, with a redo per video."
+}
